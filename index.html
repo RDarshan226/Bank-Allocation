@@ -140,7 +140,7 @@ el('authForm').addEventListener('submit',async e=>{
  try{
   const email=el('authEmail').value.trim(),password=el('authPassword').value;
   if(signup){
-   const r=await db.auth.signUp({email,password});
+   const r=await db.auth.signUp({email,password,options:{emailRedirectTo:location.href}});
    if(r.error)throw r.error;
    if(!r.data.session){el('authMessage').textContent='Check your email to confirm your account, then sign in.';return}
    await enter(r.data.user);
